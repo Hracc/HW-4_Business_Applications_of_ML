@@ -42,6 +42,27 @@ def eval_split(model: CatBoostClassifier, df: pd.DataFrame) -> dict:
     return metrics
 
 
+def print_report(report: dict) -> None:
+    print(f"Model: {report['model_version']} | best_iteration: {report['best_iteration']}")
+    print(f"{'split':<10} {'acc':>6} {'prec':>6} {'rec':>6} {'f1_bad':>7} {'gap_sex':>8}")
+    print("-" * 50)
+    for split in ("reference", "drifted"):
+        m = report[split]
+        print(
+            f"{split:<10} "
+            f"{m['accuracy']:>6.4f} "
+            f"{m['precision_bad']:>6.4f} "
+            f"{m['recall_bad']:>6.4f} "
+            f"{m['f1_bad']:>7.4f} "
+            f"{m['f1_gap_sex']:>8.4f}"
+        )
+        for group, gm in m["fairness_by_sex"].items():
+            print(
+                f"  - {group:<7} (n={gm['samples']:<3}): "
+                f"prec={gm['precision_bad']:.4f}, rec={gm['recall_bad']:.4f}, f1={gm['f1_bad']:.4f}"
+            )
+
+
 def main(data_dir: str = "data/processed", out_dir: str = "artifacts") -> None:
     data_path = Path(data_dir)
     out_path = Path(out_dir)
@@ -82,8 +103,10 @@ def main(data_dir: str = "data/processed", out_dir: str = "artifacts") -> None:
         "reference": eval_split(model, ref_df),
         "drifted": eval_split(model, drift_df),
     }
-    (out_path / "metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"Метрики сохранены в {out_path / 'metrics.json'}")
+    metrics_file = out_path / "metrics.json"
+    metrics_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"Метрики сохранены в {metrics_file}\n")
+    print_report(report)
 
 
 if __name__ == "__main__":
