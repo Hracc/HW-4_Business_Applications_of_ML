@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+RUN pip install --no-cache-dir prometheus_client
+
+COPY scripts/3_exporter.py /app/exporter.py
+
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "/app/exporter.py", "--metrics-file", "/app/artifacts/metrics.json", "--port", "8000"]

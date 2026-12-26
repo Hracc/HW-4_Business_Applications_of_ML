@@ -1,0 +1,46 @@
+{
+  "model_version": "catboost_v1",
+  "best_iteration": 35,
+  "reference": {
+    "accuracy": 0.75,
+    "precision_bad": 0.7083333333333334,
+    "recall_bad": 0.2833333333333333,
+    "f1_bad": 0.40476190476190477,
+    "fairness_by_sex": {
+      "male": {
+        "samples": 140,
+        "precision_bad": 0.7222222222222222,
+        "recall_bad": 0.325,
+        "f1_bad": 0.4482758620689655
+      },
+      "female": {
+        "samples": 60,
+        "precision_bad": 0.6666666666666666,
+        "recall_bad": 0.2,
+        "f1_bad": 0.3076923076923077
+      }
+    },
+    "f1_gap_sex": 0.14058355437665782
+  },
+  "drifted": {
+    "accuracy": 0.62,
+    "precision_bad": 0.8529411764705882,
+    "recall_bad": 0.29,
+    "f1_bad": 0.43283582089552236,
+    "fairness_by_sex": {
+      "male": {
+        "samples": 141,
+        "precision_bad": 0.88,
+        "recall_bad": 0.3283582089552239,
+        "f1_bad": 0.4782608695652174
+      },
+      "female": {
+        "samples": 59,
+        "precision_bad": 0.7777777777777778,
+        "recall_bad": 0.21212121212121213,
+        "f1_bad": 0.3333333333333333
+      }
+    },
+    "f1_gap_sex": 0.1449275362318841
+  }
+}

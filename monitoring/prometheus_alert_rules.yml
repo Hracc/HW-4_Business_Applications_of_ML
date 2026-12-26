@@ -1,0 +1,12 @@
+groups:
+  - name: credit_model_alerts
+    rules:
+      - alert: ModelPerformanceDegradation
+        expr: model_f1_score{dataset_state="drifted"} < 0.45
+        for: 1m
+        labels:
+          severity: critical
+          team: mlops
+        annotations:
+          summary: "Model F1-score has degraded"
+          description: "F1 for {{ $labels.model_version }} ({{ $labels.dataset_state }}) is {{ $value }}."
