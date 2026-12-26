@@ -16,5 +16,7 @@ docker compose up -d --build
 ## Эндпоинты и UI
 
 - Экспортёр метрик: `http://localhost:8000/metrics`
-- Prometheus: `http://localhost:9090` (`/targets`, `/alerts`)
+- Prometheus: 
+- - `http://localhost:9090/targets`
+- - `http://localhost:9090/alerts`
 - Alertmanager: `http://localhost:9093`
