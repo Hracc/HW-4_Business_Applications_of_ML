@@ -5,7 +5,6 @@
 Мониторинг модели `catboost_v1` (German Credit): расчёт метрик качества и fairness (`f1_bad`, `f1_gap_sex`), отчёт Evidently и связка Exporter → Prometheus → Alertmanager в Docker.
 
 ## Состав
-- `notebooks/ml_monitoring.ipynb` — черновик с анализом датасетов сдвигов и мини-экспериментов;
 - `scripts/` — подготовка данных и экспортёр метрик;
 - `artifacts/` — модель `catboost_credit.cbm` и сохранённые метрики `metrics.json`;
 - `monitoring/` — конфиг Prometheus и правила алертинга;
